@@ -1,0 +1,8 @@
+aws_region = "us-west-2"
+project_name = "technodev"
+environment = "dev"
+# NAT Gateway has hourly + data processing charges. Enable only when required.
+enable_nat_gateway = false
+# RDS is billable. Enable only when ready to provision and set TF_VAR_db_password.
+enable_rds = false
+# db_password must be supplied securely via TF_VAR_db_password, not committed here.
