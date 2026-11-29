@@ -4,9 +4,9 @@ resource "aws_apigatewayv2_api" "rest_api" {
 }
 
 resource "aws_apigatewayv2_integration" "user_api_integration" {
-  api_id             = aws_apigatewayv2_api.rest_api.id
-  integration_type   = "AWS_PROXY"
-  integration_uri    = aws_lambda_function.user_api.invoke_arn
+  api_id                 = aws_apigatewayv2_api.rest_api.id
+  integration_type       = "AWS_PROXY"
+  integration_uri        = aws_lambda_function.user_api.invoke_arn
   payload_format_version = "2.0"
 }
 
@@ -17,9 +17,9 @@ resource "aws_apigatewayv2_route" "user_api_route" {
 }
 
 resource "aws_apigatewayv2_integration" "order_api_integration" {
-  api_id             = aws_apigatewayv2_api.rest_api.id
-  integration_type   = "AWS_PROXY"
-  integration_uri    = aws_lambda_function.order_api.invoke_arn
+  api_id                 = aws_apigatewayv2_api.rest_api.id
+  integration_type       = "AWS_PROXY"
+  integration_uri        = aws_lambda_function.order_api.invoke_arn
   payload_format_version = "2.0"
 }
 
@@ -50,8 +50,8 @@ resource "aws_apigatewayv2_deployment" "rest_deployment" {
 }
 
 resource "aws_apigatewayv2_stage" "rest_stage" {
-  api_id      = aws_apigatewayv2_api.rest_api.id
-  name        = "prod"
+  api_id        = aws_apigatewayv2_api.rest_api.id
+  name          = "prod"
   deployment_id = aws_apigatewayv2_deployment.rest_deployment.id
 }
 
@@ -78,10 +78,9 @@ resource "aws_apigatewayv2_api" "ws_api" {
 }
 
 resource "aws_apigatewayv2_integration" "ws_integration" {
-  api_id             = aws_apigatewayv2_api.ws_api.id
-  integration_type   = "AWS_PROXY"
-  integration_uri    = aws_lambda_function.websocket_api.invoke_arn
-  payload_format_version = "2.0"
+  api_id                 = aws_apigatewayv2_api.ws_api.id
+  integration_type       = "AWS_PROXY"
+  integration_uri        = aws_lambda_function.websocket_api.invoke_arn
 }
 
 resource "aws_apigatewayv2_route" "ws_connect" {
@@ -117,8 +116,8 @@ resource "aws_apigatewayv2_deployment" "ws_deployment" {
 }
 
 resource "aws_apigatewayv2_stage" "ws_stage" {
-  api_id      = aws_apigatewayv2_api.ws_api.id
-  name        = "prod"
+  api_id        = aws_apigatewayv2_api.ws_api.id
+  name          = "prod"
   deployment_id = aws_apigatewayv2_deployment.ws_deployment.id
 }
 

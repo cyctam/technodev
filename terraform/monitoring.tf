@@ -14,35 +14,35 @@ resource "aws_cloudwatch_dashboard" "main" {
   dashboard_body = jsonencode({
     widgets = [
       {
-        type   = "metric"
-        x      = 0, y = 0, width = 12, height = 6
+        type = "metric"
+        x    = 0, y = 0, width = 12, height = 6
         properties = {
           metrics = [["AWS/Lambda", "Invocations", "FunctionName", "devops-user-api"]]
           period  = 300
           stat    = "Sum"
-          region  = "us-west-2"
+          region  = "ap-southeast-2"
           title   = "Lambda Invocations"
         }
       },
       {
-        type   = "metric"
-        x      = 12, y = 0, width = 12, height = 6
+        type = "metric"
+        x    = 12, y = 0, width = 12, height = 6
         properties = {
           metrics = [["AWS/RDS", "CPUUtilization", "DBInstanceIdentifier", "devops-db"]]
           period  = 300
           stat    = "Average"
-          region  = "us-west-2"
+          region  = "ap-southeast-2"
           title   = "RDS CPU Utilization"
         }
       },
       {
-        type   = "metric"
-        x      = 0, y = 6, width = 12, height = 6
+        type = "metric"
+        x    = 0, y = 6, width = 12, height = 6
         properties = {
           metrics = [["AWS/SQS", "ApproximateNumberOfMessagesVisible", "QueueName", "devops-orders-queue"]]
           period  = 300
           stat    = "Average"
-          region  = "us-west-2"
+          region  = "ap-southeast-2"
           title   = "SQS Queue Depth"
         }
       }

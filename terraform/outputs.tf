@@ -3,7 +3,7 @@ output "rest_api_url" {
 }
 
 output "websocket_api_url" {
-  value = "${replace(aws_apigatewayv2_stage.ws_stage.invoke_url, "https:", "wss:")}"
+  value = replace(aws_apigatewayv2_stage.ws_stage.invoke_url, "https:", "wss:")
 }
 
 output "rds_endpoint" {
@@ -38,9 +38,9 @@ output "cognito_user_pool_id" {
 
 output "sqs_queues" {
   value = {
-    orders      = aws_sqs_queue.orders.url
+    orders        = aws_sqs_queue.orders.url
     notifications = aws_sqs_queue.notifications.url
-    dlq         = aws_sqs_queue.dlq.url
+    dlq           = aws_sqs_queue.dlq.url
   }
 }
 
