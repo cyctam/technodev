@@ -1,12 +1,3 @@
-"""
-TechnoDev - Notification Worker Lambda Function
-LKS Nasional 2026 · Cloud Computing · Modul 3
-
-Triggered by SQS (devops-notifications-queue).
-Processes notification messages, updates DB records,
-and publishes to SNS (devops-notifications) topic.
-"""
-
 import json
 import os
 from datetime import datetime, timezone
@@ -15,7 +6,6 @@ import boto3
 import psycopg2
 from psycopg2.extras import RealDictCursor
 
-# Module-level clients for Lambda connection reuse
 SNS_CLIENT = boto3.client("sns", region_name=os.environ.get("AWS_REGION", "us-west-2"))
 SQS_CLIENT = boto3.client("sqs", region_name=os.environ.get("AWS_REGION", "us-west-2"))
 

@@ -1,24 +1,3 @@
-"""
-TechnoDev - WebSocket API Lambda Function
-LKS Nasional 2026 · Cloud Computing · Modul 3
-
-Handles WebSocket $connect, $disconnect, and $default routes.
-API Gateway WebSocket API: devops-ws-api
-
-Routes:
-  $connect     - Store connection in DB, track user session
-  $disconnect  - Remove connection from DB
-  $default     - Route messages (subscribe, unsubscribe, broadcast, notify)
-  sendMessage  - Send message to specific connection
-
-Features:
-  - Real-time order status updates
-  - Real-time notifications
-  - Connection tracking in PostgreSQL
-  - Broadcasting to all connected clients
-  - Targeted messaging to specific users
-"""
-
 import base64
 import json
 import os
@@ -29,7 +8,6 @@ import boto3
 import psycopg2
 from psycopg2.extras import RealDictCursor
 
-# Module-level clients for Lambda connection reuse
 API_GW_CLIENT = boto3.client(
     "apigatewaymanagementapi",
     endpoint_url=os.environ.get(

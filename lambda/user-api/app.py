@@ -1,15 +1,3 @@
-"""
-TechnoDev - User API Lambda Function
-LKS Nasional 2026 · Cloud Computing · Modul 3
-
-Handles CRUD operations for users via API Gateway REST API.
-Routes: ANY /users, ANY /users/{id}
-
-Also supports a direct-invoke maintenance action, {"action": "bootstrap_schema"},
-used by deploy.sh to apply sql/schema.sql (bundled into the image as schema.sql)
-against RDS without needing SSH/SSM access to a runner instance.
-"""
-
 import json
 import logging
 import os

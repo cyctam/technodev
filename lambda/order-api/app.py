@@ -1,12 +1,3 @@
-"""
-TechnoDev - Order API Lambda Function
-LKS Nasional 2026 · Cloud Computing · Modul 3
-
-Handles CRUD operations for orders via API Gateway HTTP API.
-Publishes order events to SQS for downstream processing.
-Routes: ANY /orders, ANY /orders/{id}
-"""
-
 import json
 import os
 import uuid
@@ -16,7 +7,6 @@ import psycopg2
 from psycopg2.extras import RealDictCursor
 
 
-# Module-level SQS client for Lambda connection reuse
 SQS_CLIENT = boto3.client("sqs", region_name=os.environ.get("AWS_REGION", "us-west-2"))
 
 

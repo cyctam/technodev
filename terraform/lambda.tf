@@ -1,23 +1,89 @@
-resource "aws_lambda_function" "services" {
-  for_each      = toset(local.lambda_services)
-  function_name = "${var.project_name}-${each.key}"
-  role          = var.lab_role_arn
+resource "aws_lambda_function" "user_api" {
+  function_name = "devops-user-api"
+  role          =  aws_iam_role.lambda_role.arn
   package_type  = "Image"
-  image_uri     = "${aws_ecr_repository.lambda[each.key].repository_url}:latest"
-  timeout       = 30
+  image_uri     = "${aws_ecr_repository.user_api.repository_url}:latest"
   memory_size   = 512
-
+  timeout       = 30
   vpc_config {
-    subnet_ids         = aws_subnet.private[*].id
-    security_group_ids = [aws_security_group.lambda.id]
+    subnet_ids         = [aws_subnet.private_1.id, aws_subnet.private_2.id]
+    security_group_ids = [aws_security_group.sg_lambda.id]
   }
-
   environment {
     variables = {
-      DB_HOST     = aws_db_instance.postgres.address
-      DB_NAME     = var.db_name
-      DB_USER     = var.db_user
-      DB_PASSWORD = var.db_password
+      DB_HOST = aws_db_instance.postgres.address
+      DB_PORT = "5432"
+      DB_NAME = "devopsdb"
+      DB_USER = "devopsadmin"
     }
   }
+}
+
+resource "aws_lambda_function" "order_api" {
+  function_name = "devops-order-api"
+  role          = aws_iam_role.lambda_role.arn
+  package_type  = "Image"
+  image_uri     = "${aws_ecr_repository.order_api.repository_url}:latest"
+  memory_size   = 512
+  timeout       = 30
+  vpc_config {
+    subnet_ids         = [aws_subnet.private_1.id, aws_subnet.private_2.id]
+    security_group_ids = [aws_security_group.sg_lambda.id]
+  }
+  environment {
+    variables = {
+      DB_HOST                   = aws_db_instance.postgres.address
+      DB_PORT                   = "5432"
+      DB_NAME                   = "devopsdb"
+      DB_USER                   = "devopsadmin"
+      SQS_ORDER_QUEUE_URL       = aws_sqs_queue.orders.url
+      SQS_NOTIFICATION_QUEUE_URL = aws_sqs_queue.notifications.url
+    }
+  }
+}
+
+resource "aws_lambda_function" "notif_worker" {
+  function_name = "devops-notif-worker"
+  role          = aws_iam_role.lambda_role.arn
+  package_type  = "Image"
+  image_uri     = "${aws_ecr_repository.notif_worker.repository_url}:latest"
+  memory_size   = 256
+  timeout       = 60
+  vpc_config {
+    subnet_ids         = [aws_subnet.private_1.id, aws_subnet.private_2.id]
+    security_group_ids = [aws_security_group.sg_lambda.id]
+  }
+  environment {
+    variables = {
+      SQS_NOTIFICATION_QUEUE_URL = aws_sqs_queue.notifications.url
+      SNS_NOTIFICATIONS_TOPIC_ARN = aws_sns_topic.notifications.arn
+    }
+  }
+}
+
+resource "aws_lambda_function" "websocket_api" {
+  function_name = "devops-websocket-api"
+  role          = aws_iam_role.lambda_role.arn
+  package_type  = "Image"
+  image_uri     = "${aws_ecr_repository.websocket_api.repository_url}:latest"
+  memory_size   = 512
+  timeout       = 30
+  vpc_config {
+    subnet_ids         = [aws_subnet.private_1.id, aws_subnet.private_2.id]
+    security_group_ids = [aws_security_group.sg_lambda.id]
+  }
+  environment {
+    variables = {
+      DB_HOST = aws_db_instance.postgres.address
+      DB_PORT = "5432"
+      DB_NAME = "devopsdb"
+      DB_USER = "devopsadmin"
+    }
+  }
+}
+
+resource "aws_lambda_event_source_mapping" "notif_worker_sqs" {
+  event_source_arn = aws_sqs_queue.notifications.arn
+  function_name    = aws_lambda_function.notif_worker.arn
+  batch_size       = 10
 }
