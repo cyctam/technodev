@@ -7,9 +7,6 @@ curl_verbose.txt
 deploy.sh
 devops-frontend-deploy.zip
 devops-key.pem
-DevOps.docx
-DevOps.pdf
-DevOps.zip
 task.md
 TechnoDev_DevOps_LKS_Modul3.docx
 TechnoDev_DevOps_LKS_Modul3.md
@@ -23,7 +20,5 @@ _patch_deploy_cognito.py
 _redeploy_frontend.sh
 _verify.py
 md2docx.py
-Modul 3.zip
-TechnoDev_DevOps_LKS_Modul3 - Copy.docx
 token
-.github/*
+.github/*venv/

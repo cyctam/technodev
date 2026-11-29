@@ -1,0 +1,14 @@
+name: Test Runner
+on: workflow_dispatch
+
+jobs:
+  verify-runner:
+    runs-on: self-hosted 
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      - name: Verify Docker & AWS CLI
+        run: |
+          docker --version
+          aws --version
+          echo "Runner is ready!"
