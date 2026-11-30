@@ -1,4 +1,3 @@
-// Configuration & State
 const DEFAULT_COGNITO_DOMAIN = window.COGNITO_DOMAIN || 'devops-auth.auth.us-west-2.amazoncognito.com';
 const DEFAULT_COGNITO_CLIENT = window.COGNITO_CLIENT_ID || 'c4i2ucnvpssvrof4ga5gth44o';
 
@@ -21,7 +20,6 @@ let cachedOrders = [];
 let cart = [];
 let activeCategory = 'all';
 
-// Utility Functions
 const money = n => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
 const escapeHtml = s => String(s ?? '').replace(/[&<>"']/g, c => ({
   '&': '&amp;',
@@ -31,7 +29,6 @@ const escapeHtml = s => String(s ?? '').replace(/[&<>"']/g, c => ({
   "'": '&#39;'
 }[c]));
 
-// Cognito Authentication
 function getCognitoToken() {
   const hash = location.hash.slice(1);
   if (hash) {
@@ -85,7 +82,6 @@ function cognitoLogout(redirect = true) {
   }
 }
 
-// App Initialization
 window.addEventListener('DOMContentLoaded', () => {
   accessToken = getCognitoToken();
   document.getElementById('apiUrl').value = API_BASE;
@@ -93,11 +89,11 @@ window.addEventListener('DOMContentLoaded', () => {
   document.getElementById('cognitoDomainInput').value = COGNITO_DOMAIN;
   document.getElementById('cognitoClientInput').value = COGNITO_CLIENT_ID;
 
-  if (!accessToken && COGNITO_DOMAIN && COGNITO_CLIENT_ID) {
-    document.getElementById('authGate').classList.remove('hidden');
-  } else {
-    loadProducts();
-    if (WS_URL) connectWs();
+  document.getElementById('authGate').classList.add('hidden');
+  loadProducts();
+
+  if (accessToken && WS_URL) {
+    connectWs();
   }
 
   document.querySelectorAll('.filter').forEach(b => b.addEventListener('click', () => {
@@ -108,7 +104,6 @@ window.addEventListener('DOMContentLoaded', () => {
   }));
 });
 
-// UI Feedback & Settings
 function toast(message, type = 'info') {
   const el = document.createElement('div');
   el.className = 'toast';
@@ -144,12 +139,8 @@ function saveCognitoConfig() {
   COGNITO_CLIENT_ID = document.getElementById('cognitoClientInput').value.trim();
   localStorage.setItem('technodev_cognito_domain', COGNITO_DOMAIN);
   localStorage.setItem('technodev_cognito_client', COGNITO_CLIENT_ID);
-  if (!accessToken && COGNITO_DOMAIN && COGNITO_CLIENT_ID) {
-    document.getElementById('authGate').classList.remove('hidden');
-  }
 }
 
-// API Client Helper
 async function apiCall(path, method = 'GET', body = null) {
   if (!API_BASE) {
     toast('Connect your REST API in Store Connection.', 'error');
@@ -173,7 +164,6 @@ async function apiCall(path, method = 'GET', body = null) {
   }
 }
 
-// Product Catalog & Rendering
 async function loadProducts() {
   const data = await apiCall('/products');
   if (!data) {
@@ -255,7 +245,6 @@ function closeProduct() {
   document.getElementById('productOverlay').classList.add('hidden');
 }
 
-// Shopping Cart Management
 function quickAdd(id) {
   const p = findProduct(id);
   if (!p) return;
@@ -317,7 +306,6 @@ function closeCart() {
   document.getElementById('cartOverlay').classList.add('hidden');
 }
 
-// Orders & Users Management
 async function checkout() {
   if (!cart.length) {
     toast('Your bag is empty.', 'error');
@@ -482,7 +470,6 @@ async function updateOrderStatus() {
   }
 }
 
-// WebSocket Management
 function toggleWs() {
   if (ws && ws.readyState === WebSocket.OPEN) {
     disconnectWs();
